@@ -1,0 +1,5 @@
+required <- c("randomForest", "ggplot2", "svglite", "png")
+optional <- c("ragg", "patchwork", "ggrepel", "dplyr", "tidyr", "scales")
+needed <- setdiff(c(required, optional), rownames(installed.packages()))
+if (length(needed)) install.packages(needed, repos = "https://cloud.r-project.org")
+message("Package check complete.")

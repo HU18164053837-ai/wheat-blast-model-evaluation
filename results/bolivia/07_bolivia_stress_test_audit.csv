@@ -1,0 +1,12 @@
+"check","expected","observed","pass"
+"downloaded_sites","3","3",TRUE
+"daily_weather_rows","177","177",TRUE
+"no_missing_weather","TRUE","TRUE",TRUE
+"shift_scenarios","45","45",TRUE
+"days_per_feature_window","14","14-14",TRUE
+"nominal_cases","3","3",TRUE
+"locked_threshold_used","0.367092253569","0.367092253569",TRUE
+"all_nominal_events_predicted_positive","TRUE","TRUE",TRUE
+"all_shift_scenarios_predicted_positive","TRUE","TRUE",TRUE
+"nominal_outside_domain_count_reported","1","1",TRUE
+"shift_outside_domain_count_reported","25","25",TRUE

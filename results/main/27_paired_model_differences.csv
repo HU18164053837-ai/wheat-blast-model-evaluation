@@ -1,0 +1,17 @@
+"scheme","calibration","candidate","reference","metric","estimate","ci_low","ci_high","favorable_direction","resampling_unit","valid_bootstrap","iterations"
+"LOYO","raw","M2_elastic_net","M1_logistic","roc_auc_difference",0.00670611439842206,-0.00447541185148752,0.0216310083594566,"positive","year",2000,2000
+"LOYO","raw","M2_elastic_net","M1_logistic","brier_difference",-0.0031684445038519,-0.00809339036891819,0.000760807801848895,"negative","year",2000,2000
+"LOYO","raw","M3_random_forest","M1_logistic","roc_auc_difference",-0.0281065088757396,-0.0893075964732942,0.0258986736352812,"positive","year",2000,2000
+"LOYO","raw","M3_random_forest","M1_logistic","brier_difference",0.0100911635429785,-0.014135557188499,0.0372045990257485,"negative","year",2000,2000
+"LOYO","nested_recalibrated","M2_elastic_net","M1_logistic","roc_auc_difference",0.00650887573964498,-0.00222222222222224,0.0207731717032988,"positive","year",2000,2000
+"LOYO","nested_recalibrated","M2_elastic_net","M1_logistic","brier_difference",-0.00149593697440795,-0.00494122041236608,0.00227098753491117,"negative","year",2000,2000
+"LOYO","nested_recalibrated","M3_random_forest","M1_logistic","roc_auc_difference",-0.0291913214990138,-0.103669161738316,0.0309494923590836,"positive","year",2000,2000
+"LOYO","nested_recalibrated","M3_random_forest","M1_logistic","brier_difference",0.00918426508150413,-0.017151706508825,0.038241674561905,"negative","year",2000,2000
+"LOLO","raw","M2_elastic_net","M1_logistic","roc_auc_difference",-0.0224852071005918,-0.0316846590856745,0.101322719170313,"positive","location",2000,2000
+"LOLO","raw","M2_elastic_net","M1_logistic","brier_difference",0.0361141929170301,-0.0414656042187672,0.0540035827005459,"negative","location",2000,2000
+"LOLO","raw","M3_random_forest","M1_logistic","roc_auc_difference",-0.180769230769231,-0.388936781609195,-0.125382053291536,"positive","location",2000,2000
+"LOLO","raw","M3_random_forest","M1_logistic","brier_difference",0.0722943607496364,-0.0501891241759832,0.105593542630017,"negative","location",2000,2000
+"LOLO","nested_recalibrated","M2_elastic_net","M1_logistic","roc_auc_difference",-0.00433925049309658,-0.0190488922841864,0.0639324004455582,"positive","location",2000,2000
+"LOLO","nested_recalibrated","M2_elastic_net","M1_logistic","brier_difference",-0.0214945796687725,-0.0272372151795743,0.00459111690819375,"negative","location",2000,2000
+"LOLO","nested_recalibrated","M3_random_forest","M1_logistic","roc_auc_difference",-0.222978303747534,-0.418023553507424,-0.126672268907563,"positive","location",2000,2000
+"LOLO","nested_recalibrated","M3_random_forest","M1_logistic","brier_difference",0.0615596710083567,-0.0484672316077236,0.0914959497862593,"negative","location",2000,2000

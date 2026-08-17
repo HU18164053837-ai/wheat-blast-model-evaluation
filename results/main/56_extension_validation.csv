@@ -1,0 +1,12 @@
+"check","expected","observed","pass"
+"sensitivity_strata","7","7",TRUE
+"patos_oof_rows","103","103",TRUE
+"continuous_oof_per_scheme_model","143","143",TRUE
+"continuous_prob_range","[0,1]","[0.025666,0.937459]",TRUE
+"applicability_rows","143","143",TRUE
+"transport_locations","11","11",TRUE
+"cost_loss_rows","38","38",TRUE
+"cost_loss_bootstrap","2000","2000",TRUE
+"outer_stability_models","3","3",TRUE
+"m1_bootstrap_coefficients","2000","2000",TRUE
+"lolo_macro_locations","11","11",TRUE

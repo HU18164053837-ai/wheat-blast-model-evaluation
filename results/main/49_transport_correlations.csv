@@ -1,0 +1,5 @@
+"predictor","outcome","n_locations","spearman","p_value"
+"mean_mahalanobis_sq","location_brier",11,0.372727272727273,0.258925873684222
+"mean_nn_distance","location_brier",11,0.172727272727273,0.611542384851237
+"outside_domain_rate","location_brier",11,0.339328603752772,0.307307633689152
+"n","location_brier",11,0.764320070172857,0.00615893705281453

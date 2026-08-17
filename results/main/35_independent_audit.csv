@@ -1,0 +1,16 @@
+"audit_check","expected","observed","pass"
+"16_prediction_strata_present","16","16",TRUE
+"143_rows_each_stratum","TRUE","TRUE",TRUE
+"unique_study_each_stratum","TRUE","TRUE",TRUE
+"outer_group_matches_heldout_unit","TRUE","TRUE",TRUE
+"diagnostic_fold_counts","60","60",TRUE
+"train_test_sum_143","TRUE","TRUE",TRUE
+"selected_config_min_inner_brier","TRUE","TRUE",TRUE
+"independent_auc_match","<=1e-12","4.440892e-16",TRUE
+"independent_brier_match","<=1e-12","4.996004e-16",TRUE
+"independent_logloss_match","<=1e-12","4.440892e-16",TRUE
+"all_bootstrap_2000_valid","TRUE","TRUE",TRUE
+"all_bootstrap_ci_ordered","TRUE","TRUE",TRUE
+"primary_validation_checks_pass","TRUE","TRUE",TRUE
+"final_elastic_net_converged","TRUE","TRUE",TRUE
+"final_elastic_iterations","<=10000","63",TRUE

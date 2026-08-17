@@ -1,0 +1,15 @@
+"check","expected","observed","pass"
+"upstream_validation_all_pass","TRUE","TRUE",TRUE
+"sensitivity_unique_columns","TRUE","TRUE",TRUE
+"sensitivity_rows","7","7",TRUE
+"continuous_keys","4","4",TRUE
+"continuous_metrics_recomputed","TRUE","TRUE",TRUE
+"applicability_uses_frozen_lolo_oof","TRUE","TRUE",TRUE
+"domain_metrics_recomputed","TRUE","TRUE",TRUE
+"domain_rule_consistent","TRUE","TRUE",TRUE
+"cost_loss_all_rows_recomputed","TRUE","TRUE",TRUE
+"cost_loss_grid_complete","2x19","2x19",TRUE
+"stability_outer_folds","9 LOYO; 11 LOLO","9;11",TRUE
+"coefficient_bootstrap_terms","4","4",TRUE
+"predictions_bounded","[0,1]","[0.025666,0.937459]",TRUE
+"no_missing_key_outputs","0","0",TRUE

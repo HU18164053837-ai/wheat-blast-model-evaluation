@@ -1,0 +1,12 @@
+"audit_check","expected","observed","pass"
+"all_windows_have_14_days","TRUE","TRUE",TRUE
+"feature_recalculation_max_abs_diff","<=1e-10","4.618528e-14",TRUE
+"probability_recalculation_max_abs_diff","<=1e-10","4.440892e-16",TRUE
+"classification_recalculation_identical","TRUE","TRUE",TRUE
+"aggregate_n_identical","TRUE","TRUE",TRUE
+"aggregate_predicted_events_identical","TRUE","TRUE",TRUE
+"aggregate_brier_max_abs_diff","<=1e-12","2.428613e-17",TRUE
+"aggregate_logloss_max_abs_diff","<=1e-12","4.996004e-16",TRUE
+"nominal_event_predictions_above_threshold","3","3",TRUE
+"shift_event_predictions_above_threshold","45","45",TRUE
+"cc_nominal_rain_exceeds_training_max","TRUE","TRUE",TRUE

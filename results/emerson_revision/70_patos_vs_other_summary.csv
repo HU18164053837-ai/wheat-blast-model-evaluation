@@ -1,0 +1,3 @@
+"group","n","outbreaks","outbreak_percent","locations","years","location_year_clusters","heading_DOY_median_IQR","tmin_C_median_IQR","incidence_percent_median_IQR"
+"Other locations",40,28,70,10,9,35,"136.0 (119.2-163.5)","14.4 (12.2-17.6)","41.6 (17.0-87.5)"
+"Patos de Minas",103,50,48.5436893203884,1,7,7,"142.0 (113.0-164.0)","15.7 (14.3-18.1)","19.0 (1.5-64.5)"

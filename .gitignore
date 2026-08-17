@@ -1,0 +1,34 @@
+# R session and IDE files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local libraries and temporary files
+.Rlib/
+r_library/
+.qa*/
+.rendered*/
+*.tmp
+~$*
+
+# Manuscripts and submission files are maintained separately
+manuscript/
+submission/
+*.docx
+
+# Large generated publication formats
+*.tif
+*.tiff
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+

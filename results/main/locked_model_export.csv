@@ -1,0 +1,12 @@
+"item","value"
+"(Intercept)",0.245009940055929
+"rh_mean",1.71213500079074
+"tmin_mean",0.735336891602719
+"rain_sum",-0.137703857830796
+"rh_mean_center",73.0428621378621
+"tmin_mean_center",15.5442857142857
+"rain_sum_center",23.6742657342657
+"rh_mean_scale",8.92621403909244
+"tmin_mean_scale",2.70956940403351
+"rain_sum_scale",26.6125025814409
+"threshold_raw",0.367092253568588

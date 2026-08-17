@@ -1,0 +1,4 @@
+"site","url","raw_file","bytes","retrieval_status"
+"OK1","https://power.larc.nasa.gov/api/temporal/daily/point?parameters=RH2M,T2M_MIN,PRECTOTCORR&community=AG&longitude=-62.88916667&latitude=-17.24250000&start=20150519&end=20150716&format=CSV&time-standard=LST","results/bolivia/raw_nasa_power/OK1_NASA_POWER_daily.csv",2200,"live_download"
+"OK2","https://power.larc.nasa.gov/api/temporal/daily/point?parameters=RH2M,T2M_MIN,PRECTOTCORR&community=AG&longitude=-62.87666667&latitude=-17.34016667&start=20150519&end=20150716&format=CSV&time-standard=LST","results/bolivia/raw_nasa_power/OK2_NASA_POWER_daily.csv",2200,"live_download"
+"CC","https://power.larc.nasa.gov/api/temporal/daily/point?parameters=RH2M,T2M_MIN,PRECTOTCORR&community=AG&longitude=-62.59850000&latitude=-17.44133333&start=20150519&end=20150716&format=CSV&time-standard=LST","results/bolivia/raw_nasa_power/CC_NASA_POWER_daily.csv",2203,"live_download"

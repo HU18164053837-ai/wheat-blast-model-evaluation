@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='518.74pt' height='345.60pt' viewBox='0 0 518.74 345.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1MTguNzR8MC4wMHwzNDUuNjA='>
+    <rect x='0.00' y='0.00' width='518.74' height='345.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1MTguNzR8MC4wMHwzNDUuNjA=)'>
+<line x1='66.24' y1='272.33' x2='66.24' y2='16.17' style='stroke-width: 0.75;' />
+<line x1='66.24' y1='272.33' x2='59.04' y2='272.33' style='stroke-width: 0.75;' />
+<line x1='66.24' y1='208.29' x2='59.04' y2='208.29' style='stroke-width: 0.75;' />
+<line x1='66.24' y1='144.25' x2='59.04' y2='144.25' style='stroke-width: 0.75;' />
+<line x1='66.24' y1='80.21' x2='59.04' y2='80.21' style='stroke-width: 0.75;' />
+<line x1='66.24' y1='16.17' x2='59.04' y2='16.17' style='stroke-width: 0.75;' />
+<text x='54.72' y='275.55' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.76</text>
+<text x='54.72' y='211.51' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.78</text>
+<text x='54.72' y='147.47' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.80</text>
+<text x='54.72' y='83.43' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.82</text>
+<text x='54.72' y='19.39' text-anchor='end' style='font-size: 9.00px; font-family: "Arial";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.84</text>
+<polygon points='66.24,283.68 510.10,283.68 510.10,14.40 66.24,14.40 ' style='stroke-width: 0.75;' />
+<text x='288.17' y='332.64' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='136.00px' lengthAdjust='spacingAndGlyphs'>Outbreak threshold (incidence, %)</text>
+<text transform='translate(25.92,149.04) rotate(-90)' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='41.00px' lengthAdjust='spacingAndGlyphs'>ROC AUC</text>
+<line x1='82.68' y1='283.68' x2='493.66' y2='283.68' style='stroke-width: 0.75;' />
+<line x1='82.68' y1='283.68' x2='82.68' y2='290.88' style='stroke-width: 0.75;' />
+<line x1='219.67' y1='283.68' x2='219.67' y2='290.88' style='stroke-width: 0.75;' />
+<line x1='356.67' y1='283.68' x2='356.67' y2='290.88' style='stroke-width: 0.75;' />
+<line x1='493.66' y1='283.68' x2='493.66' y2='290.88' style='stroke-width: 0.75;' />
+<text x='82.68' y='306.72' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='219.67' y='306.72' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='356.67' y='306.72' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>30</text>
+<text x='493.66' y='306.72' text-anchor='middle' style='font-size: 9.00px; font-family: "Arial";' textLength='10.00px' lengthAdjust='spacingAndGlyphs'>40</text>
+</g>
+<defs>
+  <clipPath id='cpNjYuMjR8NTEwLjEwfDE0LjQwfDI4My42OA=='>
+    <rect x='66.24' y='14.40' width='443.86' height='269.28' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNjYuMjR8NTEwLjEwfDE0LjQwfDI4My42OA==)'>
+<line x1='219.67' y1='283.68' x2='219.67' y2='14.40' style='stroke-width: 0.75; stroke: #8C8C8C; stroke-dasharray: 1.00,3.00;' />
+<line x1='89.24' y1='91.69' x2='213.12' y2='35.44' style='stroke-width: 1.50; stroke: #0072B2;' />
+<line x1='226.13' y1='35.64' x2='350.21' y2='96.71' style='stroke-width: 1.50; stroke: #0072B2;' />
+<line x1='363.61' y1='98.00' x2='486.72' y2='64.39' style='stroke-width: 1.50; stroke: #0072B2;' />
+<circle cx='82.68' cy='94.67' r='2.70' style='stroke-width: 1.50; stroke: none; fill: #0072B2;' />
+<circle cx='219.67' cy='32.47' r='2.70' style='stroke-width: 1.50; stroke: none; fill: #0072B2;' />
+<circle cx='356.67' cy='99.89' r='2.70' style='stroke-width: 1.50; stroke: none; fill: #0072B2;' />
+<circle cx='493.66' cy='62.49' r='2.70' style='stroke-width: 1.50; stroke: none; fill: #0072B2;' />
+<line x1='88.54' y1='269.52' x2='213.81' y2='180.01' style='stroke-width: 1.50; stroke: #D55E00;' />
+<line x1='226.16' y1='172.71' x2='350.18' y2='113.09' style='stroke-width: 1.50; stroke: #D55E00;' />
+<line x1='362.77' y1='106.16' x2='487.55' y2='28.19' style='stroke-width: 1.50; stroke: #D55E00;' />
+<polygon points='82.68,269.51 86.32,275.81 79.04,275.81 ' style='stroke-width: 1.50; stroke: none; fill: #D55E00;' />
+<polygon points='219.67,171.63 223.31,177.93 216.04,177.93 ' style='stroke-width: 1.50; stroke: none; fill: #D55E00;' />
+<polygon points='356.67,105.78 360.30,112.07 353.03,112.07 ' style='stroke-width: 1.50; stroke: none; fill: #D55E00;' />
+<polygon points='493.66,20.17 497.30,26.47 490.02,26.47 ' style='stroke-width: 1.50; stroke: none; fill: #D55E00;' />
+<line x1='447.30' y1='254.88' x2='468.90' y2='254.88' style='stroke-width: 1.50; stroke: #0072B2;' />
+<line x1='447.30' y1='269.28' x2='468.90' y2='269.28' style='stroke-width: 1.50; stroke: #D55E00;' />
+<circle cx='458.10' cy='254.88' r='2.70' style='stroke-width: 1.50; stroke: none; fill: #0072B2;' />
+<polygon points='458.10,265.08 461.74,271.38 454.46,271.38 ' style='stroke-width: 1.50; stroke: none; fill: #D55E00;' />
+<text x='479.70' y='258.10' style='font-size: 9.00px; font-family: "Arial";' textLength='25.00px' lengthAdjust='spacingAndGlyphs'>LOYO</text>
+<text x='479.70' y='272.50' style='font-size: 9.00px; font-family: "Arial";' textLength='24.00px' lengthAdjust='spacingAndGlyphs'>LOLO</text>
+</g>
+</g>
+</svg>

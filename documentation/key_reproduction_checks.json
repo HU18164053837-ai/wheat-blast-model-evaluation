@@ -1,0 +1,19 @@
+{
+  "disease_rows": 143,
+  "weather_rows": 8151,
+  "performance_rows": 16,
+  "loyo_m1_auc": 0.83491124260355,
+  "lolo_m1_auc": 0.790138067061144,
+  "primary_models_use_same_three_predictors": true,
+  "loyo_bootstrap_unit": "year",
+  "lolo_bootstrap_unit": "location",
+  "bootstrap_replicates": 2000,
+  "bolivia_nominal_cases_above_threshold": "3/3",
+  "bolivia_heading_scenarios_above_threshold": "45/45",
+  "bolivia_minimum_scenario_probability": 0.602,
+  "primary_audit_all_pass": true,
+  "extension_audit_all_pass": true,
+  "bolivia_audit_all_pass": true,
+  "cross_workflow_audit_all_pass": true,
+  "cross_workflow_audit_checks": 32
+}
