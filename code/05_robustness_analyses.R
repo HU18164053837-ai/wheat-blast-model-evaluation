@@ -6,10 +6,8 @@ cutoff <- grep('^message\\("Preparing frozen 14-day features"', source_lines)[1]
 if (!is.finite(cutoff)) stop("Cannot locate function-definition boundary")
 eval(parse(text = source_lines[seq_len(cutoff - 1L)]), envir = .GlobalEnv)
 
-v12_dir <- file.path("results", "v1_2")
-supp_fig_dir <- file.path("figures", "supplementary")
-dir.create(v12_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(supp_fig_dir, recursive = TRUE, showWarnings = FALSE)
+sensitivity_dir <- file.path("results", "sensitivity")
+dir.create(sensitivity_dir, recursive = TRUE, showWarnings = FALSE)
 
 prepare_shifted_data <- function(heading_shift_days = 0L, window_days = 14L,
                                  outcome_threshold = 20) {
@@ -72,8 +70,8 @@ for (shift in shift_values) for (scheme in c("LOYO", "LOLO")) {
 }
 shift_preds <- do.call(rbind, shift_preds)
 shift_metrics <- do.call(rbind, shift_metrics)
-write.csv(shift_preds, file.path(v12_dir, "60_heading_date_error_oof_predictions.csv"), row.names = FALSE)
-write.csv(shift_metrics, file.path(v12_dir, "61_heading_date_error_metrics.csv"), row.names = FALSE)
+write.csv(shift_preds, file.path(sensitivity_dir, "60_heading_date_error_oof_predictions.csv"), row.names = FALSE)
+write.csv(shift_metrics, file.path(sensitivity_dir, "61_heading_date_error_metrics.csv"), row.names = FALSE)
 
 message("Outbreak-threshold sensitivity analysis")
 threshold_values <- c(10, 20, 30, 40)
@@ -91,8 +89,8 @@ for (threshold in threshold_values) for (scheme in c("LOYO", "LOLO")) {
 }
 threshold_preds <- do.call(rbind, threshold_preds)
 threshold_metrics <- do.call(rbind, threshold_metrics)
-write.csv(threshold_preds, file.path(v12_dir, "62_outbreak_threshold_oof_predictions.csv"), row.names = FALSE)
-write.csv(threshold_metrics, file.path(v12_dir, "63_outbreak_threshold_metrics.csv"), row.names = FALSE)
+write.csv(threshold_preds, file.path(sensitivity_dir, "62_outbreak_threshold_oof_predictions.csv"), row.names = FALSE)
+write.csv(threshold_metrics, file.path(sensitivity_dir, "63_outbreak_threshold_metrics.csv"), row.names = FALSE)
 
 message("Location influence analysis")
 official <- read.csv(file.path("results", "main", "23_nested_oof_predictions.csv"), check.names = FALSE)
@@ -115,7 +113,7 @@ for (loc in sort(unique(m1_lolo$location))) {
   )
 }
 location_influence <- do.call(rbind, location_rows)
-write.csv(location_influence, file.path(v12_dir, "64_location_performance_influence.csv"), row.names = FALSE)
+write.csv(location_influence, file.path(sensitivity_dir, "64_location_performance_influence.csv"), row.names = FALSE)
 
 dat14 <- prepare_shifted_data(0L, 14L, 20)
 full_fit <- fit_main_model(as.matrix(dat14[, primary_features]), dat14$outbreak)
@@ -138,7 +136,7 @@ for (loc in sort(unique(dat14$location))) {
   }
 }
 coef_influence <- do.call(rbind, coef_rows)
-write.csv(coef_influence, file.path(v12_dir, "65_location_coefficient_influence.csv"), row.names = FALSE)
+write.csv(coef_influence, file.path(sensitivity_dir, "65_location_coefficient_influence.csv"), row.names = FALSE)
 
 official_metrics <- read.csv(file.path("results", "main", "24_nested_performance.csv"), check.names = FALSE)
 for (scheme in c("LOYO", "LOLO")) {
@@ -159,74 +157,5 @@ audit <- data.frame(
            sum(dat14$outbreak) == 78, TRUE, TRUE,
            !anyNA(c(shift_preds$predicted, threshold_preds$predicted)))
 )
-write.csv(audit, file.path(v12_dir, "66_v12_analysis_audit.csv"), row.names = FALSE)
-if (!all(audit$pass)) stop("v1.2 audit failed")
-
-cols <- c(LOYO = "#0072B2", LOLO = "#D55E00")
-fig_width_mm = 183
-base_size = 9
-publication_safe_family <- "Arial" # vector-device target; Windows raster uses sans fallback
-open_devices <- function(stem, width = fig_width_mm / 25.4, height = 4.8, code) {
-  png(file.path(supp_fig_dir, paste0(stem, "_preview.png")), width = width, height = height,
-      units = "in", res = 300, bg = "white"); code(); dev.off()
-  grDevices::cairo_pdf(file.path(supp_fig_dir, paste0(stem, ".pdf")), width = width,
-                       height = height, family = "sans"); code(); dev.off()
-  if (requireNamespace("svglite", quietly = TRUE)) {
-    svglite::svglite(file.path(supp_fig_dir, paste0(stem, ".svg")), width = width,
-                     height = height)
-  } else {
-    grDevices::svg(file.path(supp_fig_dir, paste0(stem, ".svg")), width = width,
-                   height = height, family = "Arial")
-  }
-  code(); dev.off()
-  tiff(file.path(supp_fig_dir, paste0(stem, ".tiff")), width = width, height = height,
-       units = "in", res = 600, compression = "lzw", bg = "white"); code(); dev.off()
-}
-
-plot_shift <- function() {
-  par(mar = c(4.3, 4.6, 1.0, 0.6), mgp = c(2.6, 0.8, 0), las = 1,
-      family = "sans", ps = base_size)
-  plot(range(shift_values), range(shift_metrics$roc_auc), type = "n",
-       xlab = "Assumed heading-date error (days)", ylab = "ROC AUC", xaxt = "n")
-  axis(1, at = shift_values)
-  abline(v = 0, lty = 3, col = "grey55")
-  for (s in names(cols)) {
-    z <- shift_metrics[shift_metrics$scheme == s, ]; z <- z[order(z$value), ]
-    lines(z$value, z$roc_auc, type = "b", pch = ifelse(s == "LOYO", 16, 17),
-          lwd = 2, col = cols[s])
-  }
-  legend("bottomleft", legend = names(cols), col = cols, pch = c(16, 17), lwd = 2, bty = "n")
-}
-open_devices("FigureS1_heading_date_error", code = plot_shift)
-
-plot_threshold <- function() {
-  par(mar = c(4.3, 4.6, 1.0, 0.6), mgp = c(2.6, 0.8, 0), las = 1,
-      family = "sans", ps = base_size)
-  plot(range(threshold_values), range(threshold_metrics$roc_auc), type = "n",
-       xlab = "Outbreak threshold (incidence, %)", ylab = "ROC AUC", xaxt = "n")
-  axis(1, at = threshold_values)
-  abline(v = 20, lty = 3, col = "grey55")
-  for (s in names(cols)) {
-    z <- threshold_metrics[threshold_metrics$scheme == s, ]; z <- z[order(z$value), ]
-    lines(z$value, z$roc_auc, type = "b", pch = ifelse(s == "LOYO", 16, 17),
-          lwd = 2, col = cols[s])
-  }
-  legend("bottomright", legend = names(cols), col = cols, pch = c(16, 17), lwd = 2, bty = "n")
-}
-open_devices("FigureS2_outbreak_threshold", code = plot_threshold)
-
-plot_location <- function() {
-  z <- location_influence[order(location_influence$delta_brier_when_removed), ]
-  par(mar = c(4.3, 8.3, 1.0, 0.7), mgp = c(2.6, 0.8, 0), las = 1,
-      family = "sans", ps = base_size)
-  y <- seq_len(nrow(z))
-  lim <- max(abs(z$delta_brier_when_removed), na.rm = TRUE) * c(-1.15, 1.15)
-  plot(z$delta_brier_when_removed, y, pch = 16, col = "#009E73", xlim = lim,
-       yaxt = "n", ylab = "", xlab = "Change in pooled Brier score after removing location")
-  axis(2, at = y, labels = z$location, las = 1, cex.axis = 0.78)
-  abline(v = 0, lty = 3, col = "grey55")
-  segments(0, y, z$delta_brier_when_removed, y, col = "#009E73", lwd = 2)
-}
-open_devices("FigureS3_location_influence", width = 7.5, height = 5.4, code = plot_location)
-
-message("v1.2 robustness analysis complete")
+write.csv(audit, file.path(sensitivity_dir, "66_sensitivity_analysis_audit.csv"), row.names = FALSE)
+if (!all(audit$pass)) stop("sensitivity audit failed")

@@ -648,7 +648,7 @@ final_models <- list(
   M3 = list(model = full_m3, selection = full_m3_selection$config, calibration = full_m3_cal,
             threshold_raw = full_m3_thr_raw, threshold_recalibrated = full_m3_thr_cal)
 )
-saveRDS(final_models, file.path(model_dir, "frozen_models_v1.rds"))
+saveRDS(final_models, file.path(model_dir, "frozen_models.rds"))
 
 parameter_rows <- list()
 if (full_m1$type == "glm") {
@@ -744,4 +744,5 @@ checks <- data.frame(
 write.csv(checks, file.path(output_dir, "34_validation_checks.csv"), row.names = FALSE)
 
 writeLines(capture.output(sessionInfo()), file.path(output_dir, "sessionInfo_formal.txt"))
+stopifnot(all(checks$pass))
 message("Formal nested validation completed")

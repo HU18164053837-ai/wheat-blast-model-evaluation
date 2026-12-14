@@ -1,12 +1,11 @@
-options(stringsAsFactors = FALSE)
-for (f in c("01_nested_validation.R", "03_extension_analysis.R",
-            "05_robustness_analyses.R", "06_patos_seasonality_diagnostic.R")) {
-  source(file.path("code", f), encoding = "UTF-8")
+# Run from the repository root. Never write to the reference results.
+source("code/run_helpers.R")
+stage_run("full", c("data", "code"))
+for (script in c("01_nested_validation", "03_extension_analysis",
+                 "05_robustness_analyses", "06_patos_seasonality_diagnostic",
+                 "07_export_locked_model")) {
+  run(paste0("code/", script, ".R"))
 }
-for (job in list(
-  c("code/figure1.R", "results/main", "figures/main"),
-  c("code/recalculate_patos_spearman.R", "results/main/22_frozen_features_14d.csv",
-    "results/main/Spearman_Verification.txt"))) {
-  status <- system2(file.path(R.home("bin"), "Rscript"), shQuote(job))
-  stopifnot(status == 0L)
-}
+run("code/recalculate_patos_spearman.R", "results/main/22_frozen_features_14d.csv",
+    "results/main/Spearman_Verification.txt")
+render_outputs()

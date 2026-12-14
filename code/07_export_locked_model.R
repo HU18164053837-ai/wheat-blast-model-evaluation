@@ -1,4 +1,4 @@
-m <- readRDS(file.path("results", "main", "models", "frozen_models_v1.rds"))
+m <- readRDS(file.path("results", "main", "models", "frozen_models.rds"))
 sc <- m$M1$model$scaler
 co <- if (m$M1$model$type == "glm") coef(m$M1$model$fit) else c("(Intercept)"=m$M1$model$fit$intercept, m$M1$model$fit$coefficients)
 out <- data.frame(

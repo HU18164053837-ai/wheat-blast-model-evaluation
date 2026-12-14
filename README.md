@@ -10,16 +10,58 @@ See [data provenance](data/raw/SOURCE_README.md) for sources and citations. The 
 
 ## Reproduction
 
-Use R 4.4.1. From the repository root:
+Run from the repository root with R 4.4.1, Cairo graphics and Arial available.
+Install dependencies once:
 
 ```sh
 Rscript 00_install_packages.R
-Rscript code/figure1.R results/main figures/main
-Rscript code/recalculate_patos_spearman.R results/main/22_frozen_features_14d.csv results/main/Spearman_Verification.txt
 ```
 
-These commands reproduce Figure 1 and the Patos de Minas rank-correlation check from frozen outputs, without refitting. The analysis scripts under `code/` document feature construction, nested validation, bootstrap, applicability-domain, continuous-incidence, sensitivity, and seasonal diagnostics. The frozen tabular outputs are under `results/`; manuscript figures are under `figures/`.
+**Quick check** (no model fitting):
 
-To rerun the analysis from the input tables, use `Rscript 00_run_all.R` after installing dependencies. This overwrites generated results. The sequence is nested validation and deployment-unit bootstrap (`01`), continuous incidence, domain and coefficient diagnostics (`03`), robustness analyses (`05`), and seasonal diagnostics (`06`), followed by Figure 1 and the correlation check.
+```sh
+Rscript 00_reproduce_figures_tables.R
+```
 
-Figure 1 uses the performance, interval, and paired-contrast CSVs in `results/main/`. Figure 2 uses the location and domain diagnostics from scripts 01 and 03. Figures S1–S3 correspond to heading-date, outbreak-threshold, and location-removal results from script 05. Table S3 is the manuscript's standardized-coefficient and bootstrap table; its reported values are preserved in `results/manuscript_tables/TableS3.csv`. Figure 2 and Figures S1–S3 are provided as final manuscript artwork.
+**Full analysis** (from the two input CSVs):
+
+```sh
+Rscript 00_run_all.R
+```
+
+Each command stages its inputs under `reproduced/quick/` or `reproduced/full/`.
+Move the corresponding directory aside before repeating a run. Each module
+runs in a fresh R process. Errors stop the workflow. Generated files never
+replace the reference results.
+
+### Analysis sequence
+
+1. `01_nested_validation.R`: weather features, nested LOYO and LOLO, deployment-unit bootstrap, final fits.
+2. `03_extension_analysis.R`: continuous incidence, applicability domain, coefficient stability.
+3. `05_robustness_analyses.R`: heading dates, thresholds and location influence.
+4. `06_patos_seasonality_diagnostic.R`: seasonal associations and adjusted fits.
+5. `07_export_locked_model.R`: export the logistic model from `results/main/models/frozen_models.rds`.
+6. `recalculate_patos_spearman.R`: heading day versus incidence at Patos de Minas.
+7. Both workflows render the following outputs using scripts in `code/`.
+
+| Output | Script | Source CSV prefixes under results/ |
+|---|---|---|
+| Figure 1 | figure1.R | main: 24, 26, 27 |
+| Figure 2 | other_figures.R | main: 48, 50 |
+| Figures S1, S2, S3 | other_figures.R | sensitivity: 61, 63, 64 |
+| Table 1 | tables.R | main: 22 |
+| Table 2 | tables.R | main: 24, 26 |
+| Table S3 | tables.R | main: 31, 54 |
+
+Compare generated `figures/` and `tables/` within each run with the reference
+artwork in `figures/` and the typeset table extracts in `results/manuscript_tables/`.
+The generated CSVs use descriptive column names and separate limits for Table S3.
+Table 1 retains the manuscript's truncated proportions and incidence summaries.
+The submitted document rescaled some images; native exports can differ in pixel
+dimensions. Font rendering depends on the platform. Numerical results are in
+`results/main/`, `results/sensitivity/` and `results/seasonality/`.
+
+To verify the table bodies against the manuscript extracts, run
+`Rscript code/check_tables.R quick` or `Rscript code/check_tables.R full`.
+The check normalizes spaces and minus signs, splits the two Table S3 limits,
+and ignores trailing zeros in numeric fields. A mismatch stops the check.
