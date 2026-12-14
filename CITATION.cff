@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and the original data study listed in data/raw/SOURCE_README.md."
+type: software
+title: "Performance of a pre-heading weather-based model for wheat head blast prediction across years and locations"
+version: "2026.12.11"
+authors:
+  - family-names: Hu
+    given-names: Yi
+    orcid: "https://orcid.org/0009-0007-3900-4577"
+  - family-names: Lü
+    given-names: Ruiling
+    orcid: "https://orcid.org/0000-0003-4789-9239"
+  - family-names: Del Ponte
+    given-names: Emerson M.
+    orcid: "https://orcid.org/0000-0003-4398-409X"
+repository-code: "https://github.com/HU18164053837-ai/wheat-blast-model-evaluation"
+license: MIT

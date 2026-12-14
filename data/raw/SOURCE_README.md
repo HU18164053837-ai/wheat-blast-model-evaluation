@@ -18,8 +18,22 @@ The disease table contains the experiment identifier, year, location, state, coo
 - Associated teaching resource: https://r4pde.netlify.app/prediction-disease-modeling
 - Public weather-table source: https://raw.githubusercontent.com/emdelponte/epidemiology-R/refs/heads/main/data/weather_windowpane.csv
 
-The `r4pde` software package is distributed under the MIT License. This does not automatically establish identical redistribution terms for every dataset exposed through the package or teaching materials. The disease-data documentation identifies the source as Del Ponte Lab internal data, although the table is publicly accessible and Prof. Emerson M. Del Ponte has confirmed that citation of the source article is appropriate credit for the present analysis.
+De Cól M, Coelho M, Del Ponte EM (2024). Weather-Based Logistic Regression Models for Predicting Wheat Head Blast Epidemics. Plant Disease 108:2206–2213. https://doi.org/10.1094/PDIS-11-23-2513-RE
 
-## Use
+## Joining and interpreting the records
 
-The input CSVs may be distributed in this repository. They are not covered by the software MIT license. Consult the source providers for other uses.
+Match the unique field row to daily NASA POWER records by `study`, not coordinates.
+Parse `heading` as day-month-year and `YYYYMMDD` as ISO year-month-day.
+Only days −14 through −1 enter the primary predictors. The binary outcome is
+`inc_mean` ≥ 20 percent. `index_mean` and `yld_mean` are not predictors.
+`T2M`, `T2M_MIN`, `T2M_MAX` and `T2MDEW` are temperatures (°C),
+`RH2M` is relative humidity (%) and `PRECTOTCORR` is daily precipitation (mm).
+`LON` and `LAT` are geographic coordinates in degrees; `DOY` is day of year.
+
+## Permission
+
+The authors confirm that Emerson M. Del Ponte agreed to public inclusion of
+these two CSVs in this reproducibility repository. Cite the original study.
+This is not a general data license. Neither the software license here nor the
+r4pde package license confers rights to redistribute third-party data elsewhere.
+Consult the original providers for other uses.

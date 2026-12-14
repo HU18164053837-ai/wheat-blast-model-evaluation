@@ -4,7 +4,7 @@ options(stringsAsFactors = FALSE)
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) {
-  stop("Usage: Rscript Figure1_revised_50pct_font.R <results_main_dir> <output_dir>")
+  stop("Usage: Rscript code/figure1.R <results_main_dir> <output_dir>")
 }
 
 src <- normalizePath(args[[1]], mustWork = TRUE)
@@ -176,12 +176,4 @@ png(
 draw_figure1()
 dev.off()
 
-png(
-  file.path(out, "Figure1_revised_preview.png"), width = 6.21,
-  height = 6.21 * height_in / width_in, units = "in", res = 300, type = "cairo",
-  family = "Arial", pointsize = 8 * 6.21 / width_in, bg = "white"
-)
-draw_figure1()
-dev.off()
-
-cat("Figure 1 exported from locked analysis results.\n")
+message("Figure 1 exported from locked analysis results.")

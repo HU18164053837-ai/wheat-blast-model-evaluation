@@ -20,6 +20,11 @@ render_outputs <- function() {
   for (folder in c("figures/main", "figures/supplementary", "tables"))
     stopifnot(dir.create(folder, recursive = TRUE))
   run("code/figure1.R", "results/main", "figures/main")
-  run("code/other_figures.R")
+  run("code/figure2.R")
+  run("code/supplementary_figures.R")
   run("code/tables.R")
+  writeLines(c(capture.output(sessionInfo()),
+    paste("Cairo:", capabilities("cairo")),
+    vapply(c("randomForest","svglite"), function(p) paste(p,packageDescription(p)$Version), "")),
+    "sessionInfo.txt")
 }
