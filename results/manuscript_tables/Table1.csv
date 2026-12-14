@@ -1,0 +1,22 @@
+Stratum,Level,n,,Outbreak proportion,Incidence median (%),Incidence q1 (%),Incidence q3 (%)
+Overall,All studies,143,78,0.54,25.1,3.2,69.6
+Location,Campo Mourão,5,0,0,7.1,5.9,9.0
+Location,Campo Verde,3,2,0.66,68,43.7,84
+Location,Dourados,2,2,1,71,59.8,82.1
+Location,Guarapuava,1,1,1,96.6,96.6,96.6
+Location,Itaberá,4,3,0.75,53.5,38.7,60.5
+Location,Londrina,6,5,0.83,87.5,45.7,95.7
+Location,Palmeira,8,6,0.75,28.7,22.4,37.5
+Location,Palotina,2,2,1,63.2,51.8,74.6
+Location,Patos de Minas,103,50,0.48,19,1.5,64.5
+Location,Planaltina,8,6,0.75,70.2,28.5,96.5
+Location,Uberaba,1,1,1,41.8,41.8,41.8
+Year,2012,5,4,0.80,40.5,35.5,93.3
+Year,2013,17,13,0.76,31.7,22,48.7
+Year,2014,23,13,0.56,27.5,4.7,80.6
+Year,2015,20,11,0.55,28.9,5.7,74.8
+Year,2016,18,4,0.22,10.2,0.8,19.7
+Year,2017,17,5,0.29,7.1,0.1,22.8
+Year,2018,20,8,0.40,7.7,1.1,51.0
+Year,2019,20,18,0.90,85.8,48.9,96.7
+Year,2020,3,2,0.66,41.3,20.6,68.3

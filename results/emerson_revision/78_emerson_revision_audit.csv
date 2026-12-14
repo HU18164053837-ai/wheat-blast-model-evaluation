@@ -1,7 +1,0 @@
-"check","observed","expected","pass"
-"n_records",143,143,TRUE
-"n_outbreaks",78,78,TRUE
-"patos_n",103,103,TRUE
-"complete_primary_features",143,143,TRUE
-"patos_predictions_complete",206,206,TRUE
-"figure_png_exists",1,1,TRUE

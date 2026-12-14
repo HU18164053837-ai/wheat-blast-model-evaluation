@@ -1,7 +1,0 @@
-"check","expected","observed","pass"
-"n_epidemics","143","143",TRUE
-"n_site_year_clusters","42","42",TRUE
-"primary_events","78","78",TRUE
-"heading_shift_zero_reproduces","TRUE","TRUE",TRUE
-"threshold_20_reproduces","TRUE","TRUE",TRUE
-"all_predictions_complete","TRUE","TRUE",TRUE

@@ -593,20 +593,6 @@ write.csv(bootstrap_ci, file.path(output_dir, "26_cluster_bootstrap_ci.csv"), ro
 paired_differences <- paired_bootstrap_differences(predictions, iterations = 2000L, seed = 20260811L)
 write.csv(paired_differences, file.path(output_dir, "27_paired_model_differences.csv"), row.names = FALSE)
 
-message("Running eight-predictor expanded-feature sensitivity analysis")
-comparison_features <- secondary_features
-expanded_loyo <- run_nested_scheme(dat14, "LOYO", seed = 20260810L, include_complex = TRUE)
-expanded_lolo <- run_nested_scheme(dat14, "LOLO", seed = 20261810L, include_complex = TRUE)
-expanded_predictions <- rbind(expanded_loyo$predictions, expanded_lolo$predictions)
-expanded_predictions <- expanded_predictions[expanded_predictions$model %in% c("M2_elastic_net", "M3_random_forest"), ]
-expanded_diagnostics <- rbind(expanded_loyo$diagnostics, expanded_lolo$diagnostics)
-expanded_diagnostics <- expanded_diagnostics[expanded_diagnostics$model %in% c("M2_elastic_net", "M3_random_forest"), ]
-expanded_tuning <- rbind(expanded_loyo$tuning, expanded_lolo$tuning)
-write.csv(expanded_predictions, file.path(output_dir, "37_expanded_feature_oof_predictions.csv"), row.names = FALSE)
-write.csv(summarize_predictions(expanded_predictions), file.path(output_dir, "38_expanded_feature_performance.csv"), row.names = FALSE)
-write.csv(expanded_diagnostics, file.path(output_dir, "39_expanded_feature_outer_diagnostics.csv"), row.names = FALSE)
-write.csv(expanded_tuning, file.path(output_dir, "40_expanded_feature_inner_tuning.csv"), row.names = FALSE)
-comparison_features <- primary_features
 
 location_rows <- list()
 for (model in unique(predictions$model)) for (calibration in unique(predictions$calibration)) {

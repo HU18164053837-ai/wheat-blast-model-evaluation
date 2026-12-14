@@ -1,78 +1,25 @@
-# Wheat blast empirical model evaluation
+# Performance of a pre-heading weather-based model for wheat head blast prediction across years and locations
 
-This repository contains the code and supporting files for a reproducible evaluation of empirical wheat blast risk models. The study examines temporal and geographic transportability using nested leave-one-year-out (LOYO) and leave-one-location-out (LOLO) validation, deployment-aligned bootstrap uncertainty, robustness analyses, and a positive-case stress test using three published epidemic cases from Bolivia.
+Yi Hu, Ruiling Lü, and Emerson M. Del Ponte. Reproducibility materials for the revised Journal of Phytopathology manuscript.
 
-> **Current status:** private co-author review. The repository should not be made public until the authors have confirmed the redistribution terms for the raw input data and agreed on a license and release strategy.
+The study compares logistic regression, elastic-net logistic regression, and random forest using 14 days of pre-heading weather. It evaluates transfer across years (LOYO) and locations (LOLO) in 143 Brazilian field observations from 11 locations, 9 years, and 42 location–year combinations.
 
-## Quick start
+## Data and license
 
-Run the following commands from the repository root:
+See [data provenance](data/raw/SOURCE_README.md) for sources and citations. The input CSVs may be distributed in this repository. The MIT license covers analysis and figure-generation software, not third-party data; consult the data providers for terms governing other uses.
 
-```bash
+## Reproduction
+
+Use R 4.4.1. From the repository root:
+
+```sh
 Rscript 00_install_packages.R
-Rscript 00_run_all.R
+Rscript code/figure1.R results/main figures/main
+Rscript code/recalculate_patos_spearman.R results/main/22_frozen_features_14d.csv results/main/Spearman_Verification.txt
 ```
 
-The workflow was developed with R 4.4.x. Core packages are `randomForest`, `ggplot2`, `svglite`, and `png`; optional figure packages are installed by `00_install_packages.R` when absent.
+These commands reproduce Figure 1 and the Patos de Minas rank-correlation check from frozen outputs, without refitting. The analysis scripts under `code/` document feature construction, nested validation, bootstrap, applicability-domain, continuous-incidence, sensitivity, and seasonal diagnostics. The frozen tabular outputs are under `results/`; manuscript figures are under `figures/`.
 
-The Bolivia step first attempts to retrieve weather data from NASA POWER. If that service is unavailable, the script uses the preserved cached responses and records this in the download manifest.
+To rerun the analysis from the input tables, use `Rscript 00_run_all.R` after installing dependencies. This overwrites generated results. The sequence is nested validation and deployment-unit bootstrap (`01`), continuous incidence, domain and coefficient diagnostics (`03`), robustness analyses (`05`), and seasonal diagnostics (`06`), followed by Figure 1 and the correlation check.
 
-## Analytical workflow
-
-| Script | Purpose |
-|---|---|
-| `01_nested_validation.R` | Frozen 14-day predictors; nested LOYO/LOLO comparisons; fold-contained tuning and preprocessing; deployment-aligned bootstrap; primary and expanded-feature analyses. |
-| `02_independent_audit.R` | Independent recalculation of primary metrics and structural checks. |
-| `03_extension_analysis.R` | Continuous-incidence models, applicability-domain diagnostics, cost-loss scenarios, stability, and macro-location summaries. |
-| `04_extension_independent_audit.R` | Independent checks of extension outputs. |
-| `05_robustness_analyses.R` | Heading-date error, epidemic-threshold, and location-influence analyses. |
-| `06_patos_seasonality_diagnostic.R` | Sampling and seasonality diagnostics for Patos de Minas versus the other locations. |
-| `07_export_locked_model.R` | Export of the locked logistic model and preprocessing parameters. |
-| `08_bolivia_stress_test.R` | Positive-case stress test for three published Bolivian epidemic cases. |
-| `09_audit_bolivia_stress_test.R` | Independent audit of the Bolivia calculations and ranges. |
-| `10_build_main_figures.R` | Regeneration of the main analytical figures. |
-| `11_build_bolivia_site_table.R` | Construction of the Bolivia site source-data table. |
-| `12_emerson_revision_independent_audit.R` | Cross-workflow checks of predictors, resampling units, interpretation, and reproducibility. |
-
-## Repository structure
-
-```text
-.
-├── 00_install_packages.R
-├── 00_run_all.R
-├── code/                 # analysis and audit scripts
-├── data/
-│   ├── raw/              # analysis input tables; private-review status
-│   └── derived/          # source data for figures and tables
-├── results/              # saved model outputs and audit results
-├── figures/              # lightweight PNG, PDF, and SVG outputs
-└── documentation/        # validation reports and R session information
-```
-
-## Interpretation boundaries
-
-- LOYO evaluates transport to an unseen year; LOLO evaluates transport to an unseen location. Random row-wise splitting is not appropriate because records from the same location and epidemic context are dependent.
-- Recalibration parameters and decision thresholds are estimated exclusively from inner out-of-fold predictions within each outer training set. Pooled outer-fold calibration summaries are descriptive diagnostics, not proof of calibration within every unseen location.
-- The applicability-domain analysis is exploratory and is not a validated operational boundary.
-- The cost-loss analysis is dimensionless and hypothetical; it is not a profit analysis or treatment recommendation.
-- The Bolivia analysis contains positive epidemic cases only. It cannot estimate specificity, false-positive rate, AUC, calibration, or operational utility.
-
-## Data provenance
-
-The Brazilian disease and weather inputs were obtained through the publicly accessible `r4pde` teaching/data resources maintained by the Del Ponte group. Detailed provenance and the current redistribution caveat are recorded in [`data/raw/SOURCE_README.md`](data/raw/SOURCE_README.md). The original publications and data resources must be cited in the manuscript.
-
-The cached NASA POWER files used in the Bolivia stress test are accompanied by a download manifest and source/method metadata under `results/bolivia/`.
-
-## Reproducibility checks
-
-Saved independent audits are provided in the `results/` directories. The final cross-workflow audit contains 36 checks. See `documentation/FINAL_VALIDATION_REPORT.md` for the latest local validation summary.
-
-For an end-to-end analysis run with explicit final audit verification, use:
-
-```bash
-python 00_run_complete.py
-```
-
-## License and citation
-
-No public license has yet been assigned. Reuse is not granted merely by access to this private review repository. The authors will add an appropriate license, manuscript citation, and archived release after confirming data-redistribution terms and journal requirements.
+Figure 1 uses the performance, interval, and paired-contrast CSVs in `results/main/`. Figure 2 uses the location and domain diagnostics from scripts 01 and 03. Figures S1–S3 correspond to heading-date, outbreak-threshold, and location-removal results from script 05. Table S3 is the manuscript's standardized-coefficient and bootstrap table; its reported values are preserved in `results/manuscript_tables/TableS3.csv`. Figure 2 and Figures S1–S3 are provided as final manuscript artwork.

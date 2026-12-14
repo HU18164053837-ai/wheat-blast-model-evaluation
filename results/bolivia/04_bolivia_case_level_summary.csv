@@ -1,4 +1,0 @@
-"site","site_full","heading_date_nominal","nominal_probability","min_probability_shift_pm7d","max_probability_shift_pm7d","all_shift_probabilities_above_threshold","nominal_predicted_outbreak","nominal_outside_domain","any_shift_outside_domain","nominal_rh_mean","nominal_tmin_mean","nominal_rain_sum","nominal_mahalanobis_d2","final_incidence_percent","final_severity_percent"
-"OK1","Okinawa 1",2015-06-09,0.955968468226206,0.926288943052703,0.968558591403132,TRUE,1,FALSE,TRUE,82.0235714285714,19.7257142857143,28.42,4.02145567539025,86,58
-"OK2","Okinawa 2",2015-06-18,0.902232405264566,0.625785089938187,0.953122013172159,TRUE,1,FALSE,FALSE,79.9078571428571,18.7892857142857,66.22,3.46967880045168,100,74
-"CC","Cuatro Canadas",2015-07-10,0.811420926587839,0.602411689186242,0.923221252879494,TRUE,1,TRUE,TRUE,82.1607142857143,16.2021428571429,161.5,40.6484346711034,95,71

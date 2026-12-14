@@ -20,7 +20,6 @@ The disease table contains the experiment identifier, year, location, state, coo
 
 The `r4pde` software package is distributed under the MIT License. This does not automatically establish identical redistribution terms for every dataset exposed through the package or teaching materials. The disease-data documentation identifies the source as Del Ponte Lab internal data, although the table is publicly accessible and Prof. Emerson M. Del Ponte has confirmed that citation of the source article is appropriate credit for the present analysis.
 
-## Current repository status
+## Use
 
-The two CSV files are included here for **private co-author reproducibility review**. Before the repository is made public, the authors should explicitly confirm that the disease table may be redistributed in this repository. If public redistribution is not appropriate, the raw disease table should be removed and replaced with retrieval instructions and a checksum, while retaining derived outputs to the extent permitted.
-
+The input CSVs may be distributed in this repository. They are not covered by the software MIT license. Consult the source providers for other uses.

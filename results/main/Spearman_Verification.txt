@@ -1,0 +1,13 @@
+Spearman correlation verification
+Source: 22_frozen_features_14d.csv
+Location filter: Patos de Minas
+Total Patos observations: 103
+Complete observations: 103
+Missing heading day: 0
+Missing head blast incidence: 0
+Variable 1: heading day of year derived from heading_date
+Variable 2: original continuous head blast incidence (inc_mean)
+Method: Spearman rank correlation; exact = FALSE
+Unrounded rho: -0.831575941425243
+Rounded rho (3 decimals): -0.832
+Two-sided p-value: 1.52408269209413e-27

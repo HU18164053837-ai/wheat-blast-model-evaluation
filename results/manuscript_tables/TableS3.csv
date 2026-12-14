@@ -1,0 +1,5 @@
+Term¹,"Estimate, full fit²",SE,Odds ratio³,Bootstrap estimate⁴,Bootstrap 95% CI⁵,Sign consistency⁶
+Intercept,0.245,0.226,1.28,0.250,−0.542 to 1.160,0.713
+Cumulative rainfall,−0.138,0.334,0.871,−0.125,−0.860 to 0.705,0.646
+Mean relative humidity,1.710,0.362,5.54,1.740,0.977 to 2.740,1.000
+Mean minimum temperature,0.735,0.222,2.09,0.756,0.153 to 1.390,0.991

@@ -256,42 +256,6 @@ support <- do.call(rbind, lapply(primary_features, function(v) data.frame(
   p975 = quantile(dat14[[v]], .975), max = max(dat14[[v]]))))
 write.csv(support, file.path(output_dir, "50b_final_model_support_ranges.csv"), row.names = FALSE)
 
-message("Running cost-loss scenario analysis")
-cost_rows <- list(); cost_ci <- list(); ratios <- seq(.05, .95, .05)
-for (scheme in c("LOYO", "LOLO")) {
-  x <- main_pred[main_pred$scheme == scheme & main_pred$model == "M1_logistic" & main_pred$calibration == "raw", ]
-  for (ratio in ratios) {
-    action <- x$predicted >= ratio
-    expense <- mean(ifelse(action, ratio, ifelse(x$observed == 1, 1, 0)))
-    climatology <- min(ratio, mean(x$observed)); perfect <- mean(x$observed) * ratio
-    value <- if (climatology > perfect) (climatology - expense) / (climatology - perfect) else NA_real_
-    cost_rows[[length(cost_rows) + 1L]] <- data.frame(
-      scheme = scheme, cost_loss_ratio = ratio, expected_expense = expense,
-      always_treat_expense = ratio, never_treat_expense = mean(x$observed), perfect_expense = perfect,
-      relative_economic_value = value, action_rate = mean(action),
-      miss_rate = sum(!action & x$observed == 1) / sum(x$observed == 1),
-      unnecessary_action_rate = sum(action & x$observed == 0) / max(sum(action), 1))
-    resampling_unit <- if (scheme == "LOYO") "year" else "location"
-    clusters <- unique(x[[resampling_unit]]); bootv <- rep(NA_real_, 2000L); set.seed(20260811L + round(ratio * 100) + ifelse(scheme == "LOLO", 1000L, 0L))
-    for (b in seq_len(2000L)) {
-      sampled <- sample(clusters, length(clusters), replace = TRUE)
-      idx <- unlist(lapply(sampled, function(g) which(x[[resampling_unit]] == g)), use.names = FALSE)
-      yb <- x$observed[idx]; pb <- x$predicted[idx]; ab <- pb >= ratio
-      eb <- mean(ifelse(ab, ratio, ifelse(yb == 1, 1, 0)))
-      cb <- min(ratio, mean(yb)); per <- mean(yb) * ratio
-      if (cb > per) bootv[b] <- (cb - eb) / (cb - per)
-    }
-    cost_ci[[length(cost_ci) + 1L]] <- data.frame(
-      scheme = scheme, cost_loss_ratio = ratio, estimate = value,
-      ci_low = quantile(bootv, .025, na.rm = TRUE), ci_high = quantile(bootv, .975, na.rm = TRUE),
-      valid_bootstrap = sum(is.finite(bootv)), iterations = 2000L,
-      resampling_unit = resampling_unit)
-  }
-}
-cost_rows <- do.call(rbind, cost_rows); cost_ci <- do.call(rbind, cost_ci)
-write.csv(cost_rows, file.path(output_dir, "51_cost_loss_scenario.csv"), row.names = FALSE)
-write.csv(cost_ci, file.path(output_dir, "52_cost_loss_cluster_bootstrap.csv"), row.names = FALSE)
-
 message("Running outer-fold and cluster-bootstrap stability analyses")
 diag_main <- read.csv(file.path(output_dir, "25_outer_fold_diagnostics.csv"), check.names = FALSE)
 stability_rows <- list()
@@ -375,23 +339,22 @@ write.csv(macro, file.path(output_dir, "55_lolo_macro_metrics.csv"), row.names =
 
 checks <- data.frame(
   check = c("sensitivity_strata", "patos_oof_rows", "continuous_oof_per_scheme_model",
-            "continuous_prob_range", "applicability_rows", "transport_locations", "cost_loss_rows",
-            "cost_loss_bootstrap", "outer_stability_models", "m1_bootstrap_coefficients",
+            "continuous_prob_range", "applicability_rows", "transport_locations", "outer_stability_models", "m1_bootstrap_coefficients",
             "lolo_macro_locations"),
-  expected = c("7", "103", "143", "[0,1]", "143", "11", "38", "2000", "3", "2000", "11"),
+  expected = c("7", "103", "143", "[0,1]", "143", "11", "3", "2000", "11"),
   observed = c(length(unique(paste(sensitivity_predictions$analysis, sensitivity_predictions$scheme))),
                sum(sensitivity_predictions$analysis == "patos_internal_loyo"),
                paste(sort(unique(as.integer(table(paste(continuous_oof$scheme, continuous_oof$model))))), collapse = ","),
                sprintf("[%.6f,%.6f]", min(continuous_oof$predicted), max(continuous_oof$predicted)),
-               nrow(app_pred), nrow(location_diag), nrow(cost_rows), min(cost_ci$valid_bootstrap),
+               nrow(app_pred), nrow(location_diag),
                length(unique(outer_stability$model)), nrow(boot_coef),
                min(macro$locations_total)),
   pass = c(length(unique(paste(sensitivity_predictions$analysis, sensitivity_predictions$scheme))) == 7L,
            sum(sensitivity_predictions$analysis == "patos_internal_loyo") == 103L,
            all(table(paste(continuous_oof$scheme, continuous_oof$model)) == 143L),
            min(continuous_oof$predicted) >= 0 && max(continuous_oof$predicted) <= 1,
-           nrow(app_pred) == 143L, nrow(location_diag) == 11L, nrow(cost_rows) == 38L,
-           min(cost_ci$valid_bootstrap) >= 1900L, length(unique(outer_stability$model)) == 3L,
+           nrow(app_pred) == 143L, nrow(location_diag) == 11L,
+           length(unique(outer_stability$model)) == 3L,
            nrow(boot_coef) == 2000L, min(macro$locations_total) == 11L)
 )
 write.csv(checks, file.path(output_dir, "56_extension_validation.csv"), row.names = FALSE)

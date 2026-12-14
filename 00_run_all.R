@@ -1,28 +1,12 @@
-options(stringsAsFactors = FALSE, warn = 1)
-if (!file.exists(file.path("code", "01_nested_validation.R"))) stop("Run this script from the package root.")
-message("Step 1/12: primary nested LOYO/LOLO analysis")
-source(file.path("code", "01_nested_validation.R"), encoding = "UTF-8")
-message("Step 2/12: independent audit")
-source(file.path("code", "02_independent_audit.R"), encoding = "UTF-8")
-message("Step 3/12: extension analyses")
-source(file.path("code", "03_extension_analysis.R"), encoding = "UTF-8")
-message("Step 4/12: extension audit")
-source(file.path("code", "04_extension_independent_audit.R"), encoding = "UTF-8")
-message("Step 5/12: robustness analyses")
-source(file.path("code", "05_robustness_analyses.R"), encoding = "UTF-8")
-message("Step 6/12: Patos seasonality diagnostic")
-source(file.path("code", "06_patos_seasonality_diagnostic.R"), encoding = "UTF-8")
-message("Step 7/12: export locked model")
-source(file.path("code", "07_export_locked_model.R"), encoding = "UTF-8")
-message("Step 8/12: Bolivia stress test (requires internet for NASA POWER)")
-source(file.path("code", "08_bolivia_stress_test.R"), encoding = "UTF-8")
-message("Step 9/12: Bolivia independent audit")
-source(file.path("code", "09_audit_bolivia_stress_test.R"), encoding = "UTF-8")
-message("Step 10/12: main figures")
-source(file.path("code", "10_build_main_figures.R"), encoding = "UTF-8")
-message("Step 11/12: Bolivia site table")
-source(file.path("code", "11_build_bolivia_site_table.R"), encoding = "UTF-8")
-message("Step 12/12: cross-workflow independent audit")
-source(file.path("code", "12_emerson_revision_independent_audit.R"), encoding = "UTF-8")
-writeLines(capture.output(sessionInfo()), file.path("documentation", "sessionInfo_rerun.txt"))
-message("Workflow completed.")
+options(stringsAsFactors = FALSE)
+for (f in c("01_nested_validation.R", "03_extension_analysis.R",
+            "05_robustness_analyses.R", "06_patos_seasonality_diagnostic.R")) {
+  source(file.path("code", f), encoding = "UTF-8")
+}
+for (job in list(
+  c("code/figure1.R", "results/main", "figures/main"),
+  c("code/recalculate_patos_spearman.R", "results/main/22_frozen_features_14d.csv",
+    "results/main/Spearman_Verification.txt"))) {
+  status <- system2(file.path(R.home("bin"), "Rscript"), shQuote(job))
+  stopifnot(status == 0L)
+}
